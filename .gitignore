@@ -1,0 +1,42 @@
+# Byte-compiled / native-compiled files
+*.elc
+*.eln
+eln-cache/
+
+# Packaging artifacts
+*.elpa
+*-pkg.el
+*-autoloads.el
+.cask/
+dist/
+
+# Straight.el / Elpaca local state
+straight/
+elpaca/
+local/
+
+# Emacs backup, autosave and lock files
+*~
+\#*\#
+.\#*
+auto-save-list/
+
+# Emacs desktop and session state
+.emacs.desktop
+.emacs.desktop.lock
+saves/
+
+# Local configuration and history
+.dir-locals.el
+.dir-locals-2.el
+.undo-tree-history/
+
+# Flycheck / Flymake / LSP caches
+.flycheck_cached_results.el
+.flymake_cache
+.cache/
+.lsp-session-v1
+
+# OS / editor noise
+.DS_Store
+Thumbs.db
