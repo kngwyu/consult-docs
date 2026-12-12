@@ -1,6 +1,7 @@
 ;;; consult-docs-bench.el --- Benchmarks for consult-docs -*- lexical-binding: t -*-
 
 ;; Copyright (C) 2026 Yuji Kanagawa
+;; SPDX-License-Identifier: GPL-3.0-or-later
 
 ;; This file is not part of GNU Emacs.
 

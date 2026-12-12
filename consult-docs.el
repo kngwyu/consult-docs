@@ -1,6 +1,7 @@
 ;;; consult-docs.el --- Search Markdown and Org documents with Consult -*- lexical-binding: t -*-
 
 ;; Copyright (C) 2026 Yuji Kanagawa
+;; SPDX-License-Identifier: GPL-3.0-or-later
 
 ;; Author: Yuji Kanagawa
 ;; Maintainer: Yuji Kanagawa
