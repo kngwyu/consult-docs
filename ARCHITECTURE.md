@@ -28,7 +28,18 @@ spaces or shell metacharacters stay intact.
 | --- | --- | --- |
 | `consult-docs-directories` | `nil` | Mandatory whitelist of searchable directories |
 | `consult-docs-file-extensions` | `("md" "org")` | Literal extensions, matched case-insensitively |
-| `consult-docs-excluded-directory-globs` | `("**/.git" "**/.hg" "**/.svn" "**/.bzr" "**/node_modules")` | Negated globs applied last |
+| `consult-docs-excluded-directory-globs` | VCS, dependency, cache and build trees (see below) | Negated globs applied last |
+
+Default blacklist:
+
+```elisp
+("**/.git" "**/.hg" "**/.svn" "**/.bzr"
+ "**/node_modules" "**/vendor"
+ "**/__pycache__" "**/.mypy_cache" "**/.pytest_cache"
+ "**/.ruff_cache" "**/.tox" "**/.venv" "**/venv"
+ "**/target" "**/build" "**/dist" "**/out" "**/_build"
+ "**/coverage" "**/.next" "**/eln-cache")
+```
 | `consult-docs-extra-ripgrep-args` | `nil` | Extra traversal flags shared by both commands |
 
 An empty whitelist is a `user-error`. There is deliberately no fallback

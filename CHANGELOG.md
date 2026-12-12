@@ -19,8 +19,12 @@ Initial release.
   defaulting to `("md" "org")`. Extensions are matched
   case-insensitively.
 - `consult-docs-excluded-directory-globs`: blacklist applied after all
-  inclusion filters, defaulting to `.git`, `.hg`, `.svn`, `.bzr` and
-  `node_modules`.
+  inclusion filters. The defaults prune VCS metadata (`.git`, `.hg`,
+  `.svn`, `.bzr`), dependency trees (`node_modules`, `vendor`), Python
+  caches and environments (`__pycache__`, `.mypy_cache`,
+  `.pytest_cache`, `.ruff_cache`, `.tox`, `.venv`, `venv`), Rust build
+  output (`target`) and common build artifacts (`build`, `dist`, `out`,
+  `_build`, `coverage`, `.next`, `eln-cache`).
 - `consult-docs-extra-ripgrep-args`: shared traversal flags, for example
   `("--hidden")`.
 

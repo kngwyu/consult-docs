@@ -87,14 +87,32 @@ case-insensitively."
   :group 'consult-docs)
 
 (defcustom consult-docs-excluded-directory-globs
-  '("**/.git" "**/.hg" "**/.svn" "**/.bzr" "**/node_modules")
+  '("**/.git" "**/.hg" "**/.svn" "**/.bzr"
+    ;; Dependency trees
+    "**/node_modules" "**/vendor"
+    ;; Python caches and virtual environments
+    "**/__pycache__" "**/.mypy_cache" "**/.pytest_cache" "**/.ruff_cache"
+    "**/.tox" "**/.venv" "**/venv"
+    ;; Rust build output
+    "**/target"
+    ;; Common build and coverage output
+    "**/build" "**/dist" "**/out" "**/_build" "**/coverage" "**/.next"
+    ;; Emacs native compilation
+    "**/eln-cache")
   "Globs excluded below every searched directory.
 
 Each entry is passed to ripgrep as a negated glob after all
 inclusion filters, such that the blacklist takes precedence.
 Patterns which match a directory, as the defaults do, prune the
 whole subtree instead of visiting every file in it.  A leading
-\"!\" is accepted but not required."
+\"!\" is accepted but not required.
+
+The defaults cover version control metadata, dependency trees,
+Python caches and virtual environments, Rust build output and
+common JavaScript/build artifact directories.  Since the extension
+filters are positive globs which override ignore files, this list
+-- not `.gitignore' -- is what keeps generated trees out of the
+search."
   :type '(repeat string)
   :group 'consult-docs)
 

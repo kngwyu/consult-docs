@@ -185,6 +185,26 @@ CAPTURE is a cons cell.  Its car receives (CANDIDATES . OPTIONS)."
     (should (equal (consult-docs--include-globs)
                    '("--iglob=*.md" "--iglob=*.org")))))
 
+(ert-deftest consult-docs-test-default-blacklist ()
+  "The default blacklist prunes caches, virtualenvs and build output."
+  (dolist (glob '("**/.git"
+                  "**/node_modules"
+                  "**/vendor"
+                  "**/__pycache__"
+                  "**/.mypy_cache"
+                  "**/.pytest_cache"
+                  "**/.ruff_cache"
+                  "**/.venv"
+                  "**/venv"
+                  "**/target"
+                  "**/build"
+                  "**/dist"
+                  "**/out"
+                  "**/_build"
+                  "**/coverage"
+                  "**/eln-cache"))
+    (should (member glob consult-docs-excluded-directory-globs))))
+
 (ert-deftest consult-docs-test-document-args-order ()
   "Extra arguments come first, then includes, then exclusions."
   (let ((consult-docs-file-extensions '("md" "org"))
@@ -310,7 +330,11 @@ CAPTURE is a cons cell.  Its car receives (CANDIDATES . OPTIONS)."
                 ("b.org" . "beta")
                 ("skip.txt" . "skip")
                 (".git/hidden.md" . "hidden")
-                ("node_modules/dependency.md" . "dependency"))))
+                ("node_modules/dependency.md" . "dependency")
+                ("__pycache__/cached.md" . "cache")
+                ("target/generated.md" . "rust")
+                ("build/output.md" . "build")
+                (".venv/environment.md" . "venv"))))
       (let* ((consult-docs-directories (list root))
              (files (append (consult-docs--list-files) nil))
              (names (mapcar #'file-name-nondirectory files)))
@@ -320,7 +344,11 @@ CAPTURE is a cons cell.  Its car receives (CANDIDATES . OPTIONS)."
         (should (member "b.org" names))
         (should-not (member "skip.txt" names))
         (should-not (member "hidden.md" names))
-        (should-not (member "dependency.md" names))))))
+        (should-not (member "dependency.md" names))
+        (should-not (member "cached.md" names))
+        (should-not (member "generated.md" names))
+        (should-not (member "output.md" names))
+        (should-not (member "environment.md" names))))))
 
 (ert-deftest consult-docs-test-files-empty-document-listed ()
   "An empty document is listed, proving listing ignores file contents."
@@ -506,7 +534,11 @@ CAPTURE is a cons cell.  Its car receives (CANDIDATES . OPTIONS)."
                 ("b.org" . "hello org\n")
                 ("c.txt" . "hello text\n")
                 (".git/d.md" . "hello git\n")
-                ("node_modules/e.md" . "hello modules\n"))))
+                ("node_modules/e.md" . "hello modules\n")
+                ("__pycache__/f.md" . "hello pycache\n")
+                ("target/g.md" . "hello rust\n")
+                ("build/h.md" . "hello build\n")
+                (".venv/i.md" . "hello venv\n"))))
       (let* ((consult-docs-directories (list root))
              (configuration (consult-docs--configuration))
              (output (consult-docs-test--run-command
@@ -518,7 +550,11 @@ CAPTURE is a cons cell.  Its car receives (CANDIDATES . OPTIONS)."
         (should (string-match-p "hello org" output))
         (should-not (string-match-p "hello text" output))
         (should-not (string-match-p "hello git" output))
-        (should-not (string-match-p "hello modules" output))))))
+        (should-not (string-match-p "hello modules" output))
+        (should-not (string-match-p "hello pycache" output))
+        (should-not (string-match-p "hello rust" output))
+        (should-not (string-match-p "hello build" output))
+        (should-not (string-match-p "hello venv" output))))))
 
 (ert-deftest consult-docs-test-content-hidden-and-ignored ()
   "Extension globs override ignore files; hidden directories stay pruned."
