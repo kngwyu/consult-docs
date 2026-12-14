@@ -9,4 +9,4 @@
 
 4. Avoid the call of external programs as possible.
 
-4. Follow standard directory structure in 
+4. Follow standard directory structure in Emacs projects.
