@@ -22,6 +22,7 @@ local/
 auto-save-list/
 
 # Emacs desktop and session state
+.elpa/
 .emacs.desktop
 .emacs.desktop.lock
 saves/
