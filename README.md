@@ -1,5 +1,8 @@
 # consult-docs
 
+[![CI](https://github.com/kngwyu/consult-docs/actions/workflows/ci.yml/badge.svg)](https://github.com/k
+ ngwyu/consult-docs/actions/workflows/ci.yml)
+
 Search files from the documents directory you specified.
 
 Requires [consult](https://github.com/minad/consult) and [ripgrep](https://github.com/BurntSushi/ripgrep).
