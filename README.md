@@ -1,7 +1,6 @@
 # consult-docs
 
-[![CI](https://github.com/kngwyu/consult-docs/actions/workflows/ci.yml/badge.svg)](https://github.com/k
- ngwyu/consult-docs/actions/workflows/ci.yml)
+[![CI](https://github.com/kngwyu/consult-docs/actions/workflows/ci.yml/badge.svg)](https://github.com/kngwyu/consult-docs/actions/workflows/ci.yml)
 
 Search files from the documents directory you specified.
 
