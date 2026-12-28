@@ -1,4 +1,4 @@
-# AGENT.md
+# AGENTS.md
 
 1. Don't touch README.md. It should be written by human.
 
